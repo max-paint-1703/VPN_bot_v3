@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  telegram-bot:
+    build: .
+    container_name: wireguard-bot
+    restart: unless-stopped
+    volumes:
+      - ./configs:/app/configs
+      - ./data:/app/data
+      - ./videos:/app/videos
+    secrets:
+      - bot_token
+      - admin_id
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    ports:
+      - "8000:8000"
+      - "8001:8001"
+
+secrets:
+  bot_token:
+    file: ./secrets/TOKEN
+  admin_id:
+    file: ./secrets/ADMIN_ID
+    
